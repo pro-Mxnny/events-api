@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
@@ -505,7 +505,7 @@ img { display: block; max-width: 100%; }
   --accent:#e58db5; --accent-strong:#f0a6c7; --accent-soft:#3d2937; --accent-foreground:#281923;
   --hero-bg:#302330; --shadow:0 20px 50px rgba(0,0,0,.28);
 }
-body { font-family: 'DM Sans', Arial, sans-serif; }
+body { font-family: 'Inter', Arial, sans-serif; }\n.brand-wordmark strong,.welcome-row h1,.organiser-heading h1,.settings-intro h1,.detail-main h1,.section-heading h2 { font-family:'Manrope',Arial,sans-serif; }
 .app-layout { min-height:100vh; }
 .sidebar.plaza-nav {
   position:fixed; inset:16px 0 auto; z-index:50; width:100%; height:auto; padding:0 24px;
