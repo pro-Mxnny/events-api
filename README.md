@@ -37,7 +37,6 @@ No environment file is required for local development. To use a different API UR
 
 - **Discover:** event search, category, format and date filters, plus price/date sorting.
 - **Saved events:** bookmark experiences to a personal shortlist stored in the current browser.
-- **Saved events:** bookmark experiences to a personal shortlist that persists in the current browser.
 - **Event details:** event information, remaining-capacity display and a working demo booking form.
 - **Organise:** create, edit and delete events, plus basic attendance and capacity summaries.
 - **Settings:** an actual Settings screen with five selectable themes. Canvas is the default.
