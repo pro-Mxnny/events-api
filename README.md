@@ -61,9 +61,11 @@ Theme and saved-event preferences are currently stored in local storage on the c
 apps/
   api/
     src/
-      app.js              Express middleware and routes
-      server.js           Starts the API server
-      data/store.js       Temporary event and booking data (being migrated)
+      app.js              In-memory Express routes for coursework tests
+      app.database.js     PostgreSQL-backed Express routes
+      server.js           Selects the configured storage adapter
+      db/prisma.js        Shared Prisma client
+      data/store.js       In-memory sample data and test fixtures
     test/app.test.js      API behaviour tests
   web/
     app/                  Next.js pages and global theme styles
@@ -104,8 +106,9 @@ When the number of bookings for an event is equal to or greater than its capacit
 
 ## Important development notes
 
-- The API uses Express 5 and currently stores data in JavaScript arrays. Restarting the API process resets events and bookings to their sample data. This is intentional for the first learning milestone.
-- The PostgreSQL schema and migrations are now included. Express routes still use the in-memory adapter until the database route migration is completed and tested.
+- The API uses Express 5. If `apps/api/.env` contains `DATABASE_URL`, the server uses PostgreSQL through Prisma. Without it, the server falls back to the in-memory adapter for coursework and UI development; those changes reset on restart.
+- PostgreSQL integration tests run when `DATABASE_URL` is present; otherwise they are skipped while the in-memory API tests still run.
+- The PostgreSQL schema, migration, seed script and database-backed CRUD routes are included. Set up the database and run the migration before expecting durable storage.
 - Booking is currently a demo flow. There is no payment processing, email delivery, QR ticketing or attendee authentication yet.
 - The organiser workspace is not protected by login yet. Authentication and role-based permissions belong in the security milestone.
 - The sample events and attendee information are fictional demo data.
