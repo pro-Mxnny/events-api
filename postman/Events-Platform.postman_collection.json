@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Events Platform API",
+    "description": "Requests for the Express Events API. Start the API on port 4000 before running this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "eventId", "value": "creative-summit-2026" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Events",
+      "item": [
+        { "name": "List events", "request": { "method": "GET", "url": "{{baseUrl}}/api/events" } },
+        { "name": "Filter by category", "request": { "method": "GET", "url": "{{baseUrl}}/api/events?category=Technology" } },
+        { "name": "Get one event", "request": { "method": "GET", "url": "{{baseUrl}}/api/events/{{eventId}}" } },
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"API Testing Workshop\",\n  \"summary\": \"A practical workshop for developers.\",\n  \"category\": \"Technology\",\n  \"format\": \"In-person\",\n  \"startsAt\": \"2027-02-10T10:00:00+01:00\",\n  \"venue\": \"Innovation Hub\",\n  \"city\": \"Lagos\",\n  \"host\": \"Build Africa\",\n  \"capacity\": 80,\n  \"price\": 0\n}" },
+            "url": "{{baseUrl}}/api/events"
+          }
+        },
+        {
+          "name": "Update event",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"summary\": \"Updated workshop description.\"\n}" },
+            "url": "{{baseUrl}}/api/events/{{eventId}}"
+          }
+        },
+        { "name": "Get event bookings", "request": { "method": "GET", "url": "{{baseUrl}}/api/events/{{eventId}}/bookings" } },
+        { "name": "Delete event", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/events/{{eventId}}" } }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        { "name": "List bookings", "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings" } },
+        {
+          "name": "Create booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"eventId\": \"future-builders-forum\",\n  \"attendeeName\": \"Sample Attendee\",\n  \"attendeeEmail\": \"sample@example.com\"\n}" },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        },
+        { "name": "Get booking", "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings/{{bookingId}}" } },
+        { "name": "Update booking", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"attendeeName\": \"Updated Attendee\"\n}" }, "url": "{{baseUrl}}/api/bookings/{{bookingId}}" } },
+        { "name": "Cancel booking", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/bookings/{{bookingId}}" } }
+      ]
+    }
+  ]
+}

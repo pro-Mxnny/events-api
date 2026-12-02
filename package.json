@@ -1,0 +1,16 @@
+{
+  "name": "events-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A hybrid event discovery and management platform with a Next.js frontend and Express API.",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c blue,magenta \"npm run dev --workspace=@events/api\" \"npm run dev --workspace=@events/web\"",
+    "dev:api": "npm run dev --workspace=@events/api",
+    "dev:web": "npm run dev --workspace=@events/web",
+    "test": "npm run test --workspace=@events/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
