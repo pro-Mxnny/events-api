@@ -573,3 +573,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { 
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* Saved experiences */
+.event-card { position:relative; }
+.event-card-link { display:block; color:inherit; text-decoration:none; }
+.save-event-button {
+  position:absolute; z-index:3; top:55px; right:13px; width:37px; height:37px;
+  display:grid; place-items:center; border:1px solid rgba(255,255,255,.45); border-radius:50%;
+  color:#fff; background:rgba(24,23,29,.48); backdrop-filter:blur(12px);
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.save-event-button:hover { transform:scale(1.08); background:var(--panel-bg); color:var(--accent); }
+.save-event-button.is-saved { color:#e36b83; background:var(--panel-bg); border-color:var(--panel-bg); }
+.saved-content { width:min(1120px,100%); margin:0 auto; padding:42px 5.2% 76px; }
+.saved-intro { margin-bottom:34px; }
+.saved-intro h1 { margin:0; font-family:'Manrope',Arial,sans-serif; font-size:clamp(38px,4.4vw,56px); line-height:1.02; letter-spacing:-2.5px; }
+.saved-intro h1 em { color:var(--accent); font-family:'DM Serif Display',Georgia,serif; font-weight:400; }
+.saved-intro p { margin:14px 0 0; color:var(--text-secondary); font-size:14px; }
+.saved-empty {
+  min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:38px 22px; text-align:center; border:1px solid var(--border); border-radius:18px; background:var(--panel-bg);
+}
+.saved-empty-icon { width:54px; height:54px; display:grid; place-items:center; border-radius:16px; color:var(--accent); background:var(--accent-soft); }
+.saved-empty h2 { margin:19px 0 8px; font-family:'Manrope',Arial,sans-serif; font-size:22px; letter-spacing:-.7px; }
+.saved-empty p { max-width:390px; margin:0 0 20px; color:var(--text-secondary); font-size:13px; line-height:1.7; }
+.saved-empty .primary-button { display:inline-flex; align-items:center; gap:8px; }
+@media(max-width:760px) {
+  .saved-content { padding:26px 20px 48px; }
+  .saved-event-grid { grid-template-columns:1fr; }
+  .saved-event-grid .event-image-wrap { height:190px; }
+}
