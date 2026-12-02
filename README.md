@@ -1,6 +1,8 @@
-# Gather — Event discovery and management
+# La Plaza — Event discovery and management
 
-> **Working product name:** Gather is a placeholder while the final brand name is being developed.
+**Every gathering, an experience.**
+
+La Plaza is a contemporary event discovery and management platform for in-person, virtual and hybrid gatherings.
 
 A hybrid event platform for discovering and organising in-person, virtual and hybrid experiences. The first release includes an event discovery interface, event details, demo bookings, a small organiser workspace, an Express API and five coordinated visual themes.
 
@@ -106,7 +108,7 @@ When the number of bookings for an event is equal to or greater than its capacit
 - Booking is currently a demo flow. There is no payment processing, email delivery, QR ticketing or attendee authentication yet.
 - The organiser workspace is not protected by login yet. Authentication and role-based permissions belong in the security milestone.
 - The sample events and attendee information are fictional demo data.
-- The Gather name and visual identity are provisional, not the final product branding.
+- The La Plaza brand direction is established for this build. Domain and trademark availability must be checked before public launch.
 
 ## Learn the API
 
