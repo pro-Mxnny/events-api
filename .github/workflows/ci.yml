@@ -21,6 +21,7 @@ jobs:
       - name: Validate PostgreSQL schema and generate Prisma Client
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/la_plaza?schema=public
+          DIRECT_URL: postgresql://postgres:postgres@localhost:5432/la_plaza?schema=public
         run: |
           npx prisma validate --schema=apps/api/prisma/schema.prisma
           npm run db:generate
