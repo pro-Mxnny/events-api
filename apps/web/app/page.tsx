@@ -7,13 +7,13 @@ import { EventCard } from "@/components/event-card";
 import { getEvents } from "@/lib/events";
 import type { EventSummary } from "@/lib/types";
 
-const categories = ["All events", "Technology", "Business", "Music", "Arts & Culture", "Campus"];
+const categories = ["All events", "Technology", "Business", "Music", "Arts & Culture", "Campus", "Food & Drink", "Community", "Networking", "Wellness", "Sports"];\nconst dateRanges = ["Any date", "Today", "This week", "This month"];\nconst sortOptions = ["Soonest first", "Price: low to high", "Price: high to low"];
 const formats = ["All formats", "In-person", "Virtual", "Hybrid"];
 
 export default function DiscoverPage() {
   const [events, setEvents] = useState<EventSummary[]>([]);
   const [category, setCategory] = useState("All events");
-  const [format, setFormat] = useState("All formats");
+  const [format, setFormat] = useState("All formats");\n  const [dateRange, setDateRange] = useState("Any date");\n  const [sortBy, setSortBy] = useState("Soonest first");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -97,7 +97,7 @@ export default function DiscoverPage() {
             </div>
           )}
           {!loading && !error && filteredEvents.length === 0 && (
-            <div className="empty-panel"><Compass size={25} /><strong>No events match that search.</strong><span>Try another keyword or clear a filter.</span><button onClick={() => { setCategory("All events"); setFormat("All formats"); setQuery(""); }}>Clear filters</button></div>
+            <div className="empty-panel"><Compass size={25} /><strong>No events match that search.</strong><span>Try another keyword or clear a filter.</span><button onClick={() => { setCategory("All events"); setFormat("All formats"); setDateRange("Any date"); setSortBy("Soonest first"); setQuery(""); }}>Clear filters</button></div>
           )}
 
           {!loading && !error && featured && (
