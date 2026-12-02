@@ -51,7 +51,10 @@ export function Sidebar({ active }: { active: "discover" | "organiser" | "settin
           <Link href="/organiser" onClick={closeMenu} className={"nav-link " + (active === "organiser" ? "active" : "")}>
             <LayoutDashboard size={17} /><span>Organise</span>
           </Link>
-          <Link href="/saved" onClick={closeMenu} className={"nav-link " + (active === "saved" ? "active" : "")}>\n            <Bookmark size={17} /><span>Saved</span>\n          </Link>\n          <Link href="/settings" onClick={closeMenu} className={"nav-link " + (active === "settings" ? "active" : "")}>
+          <Link href="/saved" onClick={closeMenu} className={"nav-link " + (active === "saved" ? "active" : "")}>
+            <Bookmark size={17} /><span>Saved</span>
+          </Link>
+          <Link href="/settings" onClick={closeMenu} className={"nav-link " + (active === "settings" ? "active" : "")}>
             <Settings2 size={17} /><span>Settings</span>
           </Link>
         </nav>
