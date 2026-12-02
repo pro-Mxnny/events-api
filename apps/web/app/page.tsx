@@ -44,7 +44,7 @@ export default function DiscoverPage() {
         <div className="breadcrumb"><span>Explore</span><span className="breadcrumb-slash">/</span><strong>Discover</strong></div>
         <div className="topbar-actions">
           <span className="location-chip"><span className="location-pulse" /> Lagos, Nigeria <ChevronDown size={14} /></span>
-          <span className="topbar-avatar">G</span>
+          <span className="topbar-avatar">LP</span>
         </div>
       </header>
 
@@ -104,7 +104,7 @@ export default function DiscoverPage() {
             <div className="featured-grid">
               <EventCard event={featured} featured />
               <div className="featured-aside">
-                <div className="aside-heading"><span>THE GATHER EDIT</span><ArrowRight size={16} /></div>
+                <div className="aside-heading"><span>THE PLAZA EDIT</span><ArrowRight size={16} /></div>
                 <div className="aside-copy">A little inspiration for your next day out.</div>
                 <div className="aside-stat"><strong>{remaining.length + 1}</strong><span>ways to spend your time</span></div>
                 <div className="aside-bottom"><span className="mini-orbit orbit-one" /><span className="mini-orbit orbit-two" /><span className="mini-orbit orbit-three" /><Sparkles size={20} /></div>
@@ -125,7 +125,7 @@ export default function DiscoverPage() {
           )}
         </section>
 
-        <footer className="page-footer"><span>Gather is better together.</span><span>Discover · Connect · Experience</span></footer>
+        <footer className="page-footer"><span>La Plaza — Every gathering, an experience.</span><span>Discover · Connect · Experience</span></footer>
       </div>
     </AppShell>
   );
