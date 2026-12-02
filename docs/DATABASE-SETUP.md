@@ -24,7 +24,7 @@ npm install
 npm run db:generate
 ```
 
-Prisma Client is generated from the schema. The Express API will use this generated client to communicate with PostgreSQL.
+Prisma Client is generated from the schema. The Express API uses this generated client to communicate with PostgreSQL. The API server automatically selects the PostgreSQL-backed routes when `DATABASE_URL` is set; without it, the in-memory adapter remains available for coursework and UI development.
 
 ## 3. Create the tables
 
@@ -60,7 +60,7 @@ Prisma Studio opens a browser interface for inspecting records. Stop it with Ctr
 
 ## Current implementation boundary
 
-This milestone establishes the relational schema, migration, generated-client setup and repeatable seed process. The existing Express routes still use the in-memory store until the database connection is configured and the route migration is completed and tested. Do not treat the app as persistent until that route migration is finished.
+The PostgreSQL-backed API is implemented in `apps/api/src/app.database.js`. Once `apps/api/.env` contains a valid `DATABASE_URL`, the server selects this implementation automatically. Without the variable, it deliberately runs the original in-memory adapter so the assignment exercises and UI can still be used without a database.
 
 ## Data model
 
@@ -71,4 +71,4 @@ This milestone establishes the relational schema, migration, generated-client se
 - **Ticket:** unique QR token and check-in timestamp, linked one-to-one to a booking.
 - **ThemePreference:** per-user appearance choice, so preferences can sync across devices after authentication is connected.
 
-Capacity checks must be performed inside a database transaction when bookings are moved to PostgreSQL. The database's unique constraint on `(eventId, attendeeEmail)` prevents duplicate bookings for the same attendee and event.
+Booking capacity is checked inside a serializable database transaction, and the unique constraint on `(eventId, attendeeEmail)` prevents duplicate bookings for the same attendee and event. Free bookings receive a ticket record; paid bookings remain pending until payment processing is integrated. PostgreSQL integration tests run when `DATABASE_URL` is present.
