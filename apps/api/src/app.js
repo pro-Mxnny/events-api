@@ -184,6 +184,10 @@ app.post("/api/bookings", (req, res) => {
     eventId: event.id,
     attendeeName: body.attendeeName.trim(),
     attendeeEmail: email,
+    amount: event.price,
+    currency: event.currency,
+    status: event.price > 0 ? "PENDING" : "CONFIRMED",
+    paymentStatus: event.price > 0 ? "PENDING" : "NOT_REQUIRED",
     createdAt: new Date().toISOString()
   };
   bookings.push(booking);
