@@ -49,3 +49,29 @@ test("POST /events validates required fields", async () => {
   assert.equal(response.status, 400);
   assert.match(response.body.error, /Missing or invalid field/);
 });
+
+
+test("PUT /events/:id updates an event without changing its identity", async () => {
+  const response = await request(app)
+    .put("/events/future-builders-forum")
+    .send({ title: "Future Builders Forum — Updated", capacity: 650 });
+  assert.equal(response.status, 200);
+  assert.equal(response.body.id, "future-builders-forum");
+  assert.equal(response.body.title, "Future Builders Forum — Updated");
+  assert.equal(response.body.capacity, 650);
+});
+
+test("PUT /events/:id rejects capacity below existing bookings", async () => {
+  const response = await request(app)
+    .put("/events/creative-summit-2026")
+    .send({ capacity: 1 });
+  assert.equal(response.status, 400);
+  assert.match(response.body.error, /capacity cannot be lower/);
+});
+
+test("DELETE /events/:id removes the event and its bookings", async () => {
+  const response = await request(app).delete("/events/creative-summit-2026");
+  assert.equal(response.status, 204);
+  assert.equal(events.some((event) => event.id === "creative-summit-2026"), false);
+  assert.equal(bookings.some((booking) => booking.eventId === "creative-summit-2026"), false);
+});
