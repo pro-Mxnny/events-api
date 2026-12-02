@@ -43,7 +43,7 @@ export async function createEvent(payload: Record<string, unknown>): Promise<Eve
   return result;
 }
 
-export async function deleteEvent(id: string): Promise<void> {
+export async function updateEvent(id: string, payload: Record<string, unknown>): Promise<EventSummary> {\n  const response = await fetch(API_BASE + "/events/" + encodeURIComponent(id), {\n    method: "PUT",\n    headers: { "Content-Type": "application/json" },\n    body: JSON.stringify(payload)\n  });\n  const result = await response.json().catch(() => ({}));\n  if (!response.ok) throw new Error(result.error || "Could not update this event");\n  return result;\n}\n\nexport async function deleteEvent(id: string): Promise<void> {
   const response = await fetch(API_BASE + "/events/" + encodeURIComponent(id), { method: "DELETE" });
   if (!response.ok) {
     const result = await response.json().catch(() => ({}));
