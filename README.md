@@ -6,7 +6,7 @@ A hybrid event platform for discovering and organising in-person, virtual and hy
 
 ## Run it locally
 
-**Requirements:** Node.js 20 or newer and npm.
+**Requirements:** Node.js 20.9 or newer and npm.
 
 From the repository root:
 
@@ -101,7 +101,7 @@ When the number of bookings for an event is equal to or greater than its capacit
 
 ## Important development notes
 
-- The API currently stores data in JavaScript arrays. Restarting the API process resets events and bookings to their sample data. This is intentional for the first learning milestone.
+- The API uses Express 5 and currently stores data in JavaScript arrays. Restarting the API process resets events and bookings to their sample data. This is intentional for the first learning milestone.
 - The next persistence milestone will replace the in-memory store with PostgreSQL while keeping the API contract familiar.
 - Booking is currently a demo flow. There is no payment processing, email delivery, QR ticketing or attendee authentication yet.
 - The organiser workspace is not protected by login yet. Authentication and role-based permissions belong in the security milestone.
