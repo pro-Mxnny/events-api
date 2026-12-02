@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/components/theme-provider";\nimport { SavedEventsProvider } from "@/components/saved-events-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-theme="canvas">
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider><SavedEventsProvider>{children}</SavedEventsProvider></ThemeProvider>
       </body>
     </html>
   );
