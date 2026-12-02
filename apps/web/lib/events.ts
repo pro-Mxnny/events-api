@@ -21,7 +21,7 @@ export async function createBooking(payload: {
   eventId: string;
   attendeeName: string;
   attendeeEmail: string;
-}): Promise<void> {
+}): Promise<Booking> {
   const response = await fetch(API_BASE + "/bookings", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -30,6 +30,7 @@ export async function createBooking(payload: {
 
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || "Could not complete your booking");
+  return result as Booking;
 }
 
 export async function createEvent(payload: Record<string, unknown>): Promise<EventSummary> {
