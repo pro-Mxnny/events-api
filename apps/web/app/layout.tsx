@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme-provider";\nimport { SavedEventsProvider } from "@/components/saved-events-provider";
+import { ThemeProvider } from "@/components/theme-provider";
+import { SavedEventsProvider } from "@/components/saved-events-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
