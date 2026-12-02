@@ -31,11 +31,11 @@ Build the frontend:
 npm run build --workspace=@events/web
 \`\`\`
 
-No environment file is required for local development. To use a different API URL, create an .env.local file in apps/web using apps/web/.env.example as a guide.
+No environment file is required for local development. To use a different API URL, create an .env.local file in apps/web using apps/web/.env.example as a guide. When the Express API is deployed, set `WEB_ORIGINS` to a comma-separated list of the exact frontend origins allowed to call it.
 
 ## What's included
 
-- **Discover:** event search, category and format filters, editorial event feature and event cards.
+- **Discover:** event search, category, format and date filters, plus price/date sorting.\n- **Saved events:** bookmark experiences to a personal shortlist stored in the current browser.
 - **Saved events:** bookmark experiences to a personal shortlist that persists in the current browser.
 - **Event details:** event information, remaining-capacity display and a working demo booking form.
 - **Organise:** create and delete events, plus basic attendance and capacity summaries.
@@ -53,7 +53,7 @@ No environment file is required for local development. To use a different API UR
 | Gather | Cool whites, navy, teal and blue |
 | Afterhours | Cinematic dark surfaces with soft pink accents |
 
-Theme preference is saved in local storage on the current device. Each palette changes the app-wide surface, text, border and accent tokens. Event organisers will later be able to brand individual event pages independently of an attendee's platform theme.
+Theme and saved-event preferences are currently stored in local storage on the current device. Account-based cross-device sync will be added with authentication. Each palette changes the app-wide surface, text, border and accent tokens. Event organisers will later be able to brand individual event pages independently of an attendee's platform theme.
 
 ## Project structure
 
