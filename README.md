@@ -111,6 +111,10 @@ When the number of bookings for an event is equal to or greater than its capacit
 - The sample events and attendee information are fictional demo data.
 - The La Plaza brand direction is established for this build. Domain and trademark availability must be checked before public launch.
 
-## Database setup\n\nSee [docs/DATABASE-SETUP.md](docs/DATABASE-SETUP.md) for PostgreSQL, Prisma migrations, sample data and local environment setup. The relational schema is in place; the API routes are still on the in-memory adapter until the database route migration is completed.\n\n## Learn the API
+## Database setup
+
+See [docs/DATABASE-SETUP.md](docs/DATABASE-SETUP.md) for PostgreSQL, Prisma migrations, sample data and local environment setup. The database-backed API is selected automatically when `DATABASE_URL` is configured.
+
+## Learn the API
 
 Start with docs/API-GUIDE.md, then open apps/api/src/app.js and trace one request from the frontend helper in apps/web/lib/events.ts to the matching Express route and response.
