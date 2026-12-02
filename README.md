@@ -109,7 +109,7 @@ When the number of bookings for an event is equal to or greater than its capacit
 - The API uses Express 5. If `apps/api/.env` contains `DATABASE_URL`, the server uses PostgreSQL through Prisma. Without it, the server falls back to the in-memory adapter for coursework and UI development; those changes reset on restart.
 - PostgreSQL integration tests run when `DATABASE_URL` is present; otherwise they are skipped while the in-memory API tests still run.
 - The PostgreSQL schema, migration, seed script and database-backed CRUD routes are included. Set up the database and run the migration before expecting durable storage.
-- Booking is currently a demo flow. There is no payment processing, email delivery, QR ticketing or attendee authentication yet.
+- Booking is currently a demo flow. Database records and QR tokens are created for free bookings, but payment processing, email delivery, attendee-facing ticket display and check-in scanning are not integrated yet.
 - The organiser workspace is not protected by login yet. Authentication and role-based permissions belong in the security milestone.
 - The sample events and attendee information are fictional demo data.
 - The La Plaza brand direction is established for this build. Domain and trademark availability must be checked before public launch.
