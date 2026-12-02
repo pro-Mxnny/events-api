@@ -1,19 +1,23 @@
 # La Plaza database setup
 
-La Plaza uses PostgreSQL for durable application data and Prisma ORM in the Express API. The schema is in `apps/api/prisma/schema.prisma`; versioned SQL migrations live beside it.
+La Plaza uses a dedicated Supabase-hosted PostgreSQL database, Prisma ORM and the Express API. The Supabase project is separate from all other application databases.
 
-## 1. Create a PostgreSQL database
+- **Supabase project:** La Plaza
+- **Project ref:** `zojolclgaiwbpkvgnngr`
+- **Region:** Europe West (Ireland)
+- **PostgreSQL:** 17
+- **Prisma schema:** `apps/api/prisma/schema.prisma`
+- **Versioned SQL migrations:** `apps/api/prisma/migrations/`
 
-Create a database named `la_plaza` in your local PostgreSQL server, or create a managed PostgreSQL database with your provider. Keep the connection string private.
+## 1. Get the connection strings
 
-Copy `apps/api/.env.example` to `apps/api/.env` and replace the placeholder password:
+Open the [La Plaza Supabase dashboard](https://supabase.com/dashboard/project/zojolclgaiwbpkvgnngr), choose **Connect**, and copy the PostgreSQL connection strings.
 
-```env
-DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/la_plaza?schema=public"
-WEB_ORIGINS="http://localhost:3000"
-```
+For the persistent Express API, use the **Session pooler** connection string (port 5432) as `DATABASE_URL`. It supports IPv4 networks and persistent backend connections.
 
-Do not commit `.env` or paste database passwords into GitHub issues, chat messages or screenshots.
+For Prisma migrations, use the **Direct connection** as `DIRECT_URL` when your network supports IPv6. If your network is IPv4-only, use the Session pooler connection string for both variables. Do not use Transaction pooler mode for this persistent Express server.
+
+Copy `apps/api/.env.example` to `apps/api/.env` and replace the placeholders. URL-encode special characters in the password. Keep this file private; never commit it or paste credentials into chat, GitHub, screenshots or issue trackers.
 
 ## 2. Install and generate Prisma
 
@@ -26,9 +30,17 @@ npm run db:generate
 
 Prisma Client is generated from the schema. The Express API uses this generated client to communicate with PostgreSQL. The API server automatically selects the PostgreSQL-backed routes when `DATABASE_URL` is set; without it, the in-memory adapter remains available for coursework and UI development.
 
-## 3. Create the tables
+## 3. Synchronize migration history
 
-For local development, apply the versioned migration:
+The initial schema was provisioned in the dedicated Supabase project using the versioned SQL migration. When setting up the local Prisma CLI against this already-provisioned database, mark that initial migration as applied rather than attempting to create the existing tables again:
+
+```bash
+cd apps/api
+npx prisma migrate resolve --applied 20261202202711_initial_la_plaza_schema
+cd ../..
+```
+
+Then deploy any later migrations normally:
 
 ```bash
 npm run db:deploy
@@ -40,7 +52,7 @@ To create a new migration after editing `schema.prisma`, use:
 npm run db:migrate
 ```
 
-Give the migration a meaningful name when Prisma prompts for it. Never edit a migration that has already been applied to a shared or production database; create a new migration instead.
+Never edit a migration that has already been applied to a shared or production database; create a new migration instead.
 
 ## 4. Add the sample events
 
@@ -57,6 +69,12 @@ npm run db:studio
 ```
 
 Prisma Studio opens a browser interface for inspecting records. Stop it with Ctrl+C.
+
+## Security notes
+
+The application accesses PostgreSQL through the server-side Express API. Never expose the database connection strings, database password, or Supabase secret/service-role key in frontend code or any `NEXT_PUBLIC_*` variable.
+
+The initial tables currently have Row Level Security (RLS) disabled. Supabase's security advisor warns that this leaves the tables accessible through the Supabase Data API to roles granted table permissions. Do not expose the publishable/anon key to application code that can access these tables until RLS is enabled and suitable policies are in place. We will design policies alongside Supabase Auth and verify that public event discovery and private attendee/organiser data have the correct access boundaries.
 
 ## Current implementation boundary
 
