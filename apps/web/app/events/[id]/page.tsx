@@ -50,7 +50,7 @@ export default function EventDetailPage() {
     <AppShell active="discover">
       <header className="topbar">
         <Link href="/" className="back-link"><ArrowLeft size={17} /> Back to discover</Link>
-        <span className="topbar-avatar">G</span>
+        <span className="topbar-avatar">LP</span>
       </header>
 
       <div className="detail-content">
