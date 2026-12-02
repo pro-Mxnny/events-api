@@ -12,24 +12,24 @@ A hybrid event platform for discovering and organising in-person, virtual and hy
 
 From the repository root:
 
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 Open the website at **http://localhost:3000**. The Express API runs at **http://localhost:4000**.
 
 Run the API tests:
 
-\`\`\`bash
+```bash
 npm test
-\`\`\`
+```
 
 Build the frontend:
 
-\`\`\`bash
+```bash
 npm run build --workspace=@events/web
-\`\`\`
+```
 
 No environment file is required for local development. To use a different API URL, create an .env.local file in apps/web using apps/web/.env.example as a guide. When the Express API is deployed, set `WEB_ORIGINS` to a comma-separated list of the exact frontend origins allowed to call it.
 
@@ -39,7 +39,7 @@ No environment file is required for local development. To use a different API UR
 - **Saved events:** bookmark experiences to a personal shortlist stored in the current browser.
 - **Saved events:** bookmark experiences to a personal shortlist that persists in the current browser.
 - **Event details:** event information, remaining-capacity display and a working demo booking form.
-- **Organise:** create and delete events, plus basic attendance and capacity summaries.
+- **Organise:** create, edit and delete events, plus basic attendance and capacity summaries.
 - **Settings:** an actual Settings screen with five selectable themes. Canvas is the default.
 - **Express API:** event CRUD, booking CRUD, capacity validation and event-specific booking lookup.
 - **Learning tools:** API guide, automated tests and a Postman collection.
@@ -58,7 +58,7 @@ Theme and saved-event preferences are currently stored in local storage on the c
 
 ## Project structure
 
-\`\`\`text
+```text
 apps/
   api/
     src/
@@ -74,7 +74,7 @@ docs/
   API-GUIDE.md
 postman/
   Events-Platform.postman_collection.json
-\`\`\`
+```
 
 ## API routes
 
@@ -99,9 +99,9 @@ The canonical API prefix is /api. Short aliases without the prefix are also avai
 
 When the number of bookings for an event is equal to or greater than its capacity, POST /bookings returns HTTP 400 with:
 
-\`\`\`json
+```json
 { "error": "Event is full" }
-\`\`\`
+```
 
 ## Important development notes
 
