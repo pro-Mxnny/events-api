@@ -64,7 +64,7 @@ apps/
     src/
       app.js              Express middleware and routes
       server.js           Starts the API server
-      data/store.js       Temporary in-memory event and booking data
+      data/store.js       Temporary event and booking data (being migrated)
     test/app.test.js      API behaviour tests
   web/
     app/                  Next.js pages and global theme styles
@@ -106,12 +106,12 @@ When the number of bookings for an event is equal to or greater than its capacit
 ## Important development notes
 
 - The API uses Express 5 and currently stores data in JavaScript arrays. Restarting the API process resets events and bookings to their sample data. This is intentional for the first learning milestone.
-- The next persistence milestone will replace the in-memory store with PostgreSQL while keeping the API contract familiar.
+- The PostgreSQL schema and migrations are now included. Express routes still use the in-memory adapter until the database route migration is completed and tested.
 - Booking is currently a demo flow. There is no payment processing, email delivery, QR ticketing or attendee authentication yet.
 - The organiser workspace is not protected by login yet. Authentication and role-based permissions belong in the security milestone.
 - The sample events and attendee information are fictional demo data.
 - The La Plaza brand direction is established for this build. Domain and trademark availability must be checked before public launch.
 
-## Learn the API
+## Database setup\n\nSee [docs/DATABASE-SETUP.md](docs/DATABASE-SETUP.md) for PostgreSQL, Prisma migrations, sample data and local environment setup. The relational schema is in place; the API routes are still on the in-memory adapter until the database route migration is completed.\n\n## Learn the API
 
 Start with docs/API-GUIDE.md, then open apps/api/src/app.js and trace one request from the frontend helper in apps/web/lib/events.ts to the matching Express route and response.
