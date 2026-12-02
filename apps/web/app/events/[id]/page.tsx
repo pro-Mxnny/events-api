@@ -33,8 +33,8 @@ export default function EventDetailPage() {
     setBooking(true);
     setBookingMessage("");
     try {
-      await createBooking({ eventId: event.id, attendeeName: name, attendeeEmail: email });
-      setBookingMessage("You're on the list. Your booking has been recorded.");
+      const created = await createBooking({ eventId: event.id, attendeeName: name, attendeeEmail: email });
+      setBookingMessage(created.status === "PENDING" ? "Your reservation is pending payment. Checkout is not available yet, so your place is not confirmed." : "You're on the list. Your booking has been recorded.");
       setName("");
       setEmail("");
       const refreshed = await getEvent(event.id);
@@ -79,8 +79,8 @@ export default function EventDetailPage() {
               <aside className="booking-panel">
                 <div className="booking-price">{formatPrice(event.price, event.currency)}<span>{event.price === 0 ? "No ticket cost" : " per ticket"}</span></div>
                 <div className="booking-availability"><span className="availability-dot" /> {Math.max(event.capacity - event.attendeeCount, 0).toLocaleString()} places remaining</div>
-                {bookingMessage.startsWith("You're") ? (
-                  <div className="booking-success"><CheckCircle2 size={25} /><strong>You're booked in.</strong><span>{bookingMessage}</span></div>
+                {bookingMessage.startsWith("You're") || bookingMessage.startsWith("Your reservation is pending") ? (
+                  <div className="booking-success">{bookingMessage.startsWith("Your reservation is pending") ? <Clock3 size={25} /> : <CheckCircle2 size={25} />}<strong>{bookingMessage.startsWith("Your reservation is pending") ? "Reservation pending." : "You're booked in."}</strong><span>{bookingMessage}</span></div>
                 ) : (
                   <form className="booking-form" onSubmit={handleBooking}>
                     <h3>Save your place</h3>
