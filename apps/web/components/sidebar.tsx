@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CalendarDays, Compass, LayoutDashboard, Menu, Settings2, X } from "lucide-react";
+import { Bookmark, CalendarDays, Compass, LayoutDashboard, Menu, Settings2, X } from "lucide-react";
 
-export function Sidebar({ active }: { active: "discover" | "organiser" | "settings" }) {
+export function Sidebar({ active }: { active: "discover" | "organiser" | "settings" | "saved" }) {
   const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -51,7 +51,7 @@ export function Sidebar({ active }: { active: "discover" | "organiser" | "settin
           <Link href="/organiser" onClick={closeMenu} className={"nav-link " + (active === "organiser" ? "active" : "")}>
             <LayoutDashboard size={17} /><span>Organise</span>
           </Link>
-          <Link href="/settings" onClick={closeMenu} className={"nav-link " + (active === "settings" ? "active" : "")}>
+          <Link href="/saved" onClick={closeMenu} className={"nav-link " + (active === "saved" ? "active" : "")}>\n            <Bookmark size={17} /><span>Saved</span>\n          </Link>\n          <Link href="/settings" onClick={closeMenu} className={"nav-link " + (active === "settings" ? "active" : "")}>
             <Settings2 size={17} /><span>Settings</span>
           </Link>
         </nav>
