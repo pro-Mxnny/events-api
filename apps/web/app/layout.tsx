@@ -3,8 +3,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Gather — Find your next experience",
-  description: "Discover conferences, campus events, live experiences and communities worth showing up for."
+  title: "La Plaza — Every gathering, an experience.",
+  description: "Discover, create and experience remarkable in-person, virtual and hybrid events."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
