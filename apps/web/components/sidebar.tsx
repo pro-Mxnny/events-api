@@ -1,40 +1,63 @@
 "use client";
 
 import Link from "next/link";
-import { Compass, LayoutDashboard, Settings2, Ticket, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CalendarDays, Compass, LayoutDashboard, Menu, Settings2, X } from "lucide-react";
 
 export function Sidebar({ active }: { active: "discover" | "organiser" | "settings" }) {
+  const [compact, setCompact] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const currentY = window.scrollY;
+      setCompact(currentY > 28);
+      if (currentY < 80) setHidden(false);
+      else if (Math.abs(currentY - previousY) > 5) setHidden(currentY > previousY);
+      previousY = currentY;
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = () => setMobileOpen(false);
+
   return (
-    <aside className="sidebar">
-      <Link href="/" className="brand-lockup" aria-label="Gather home">
-        <span className="brand-mark"><Sparkles size={19} strokeWidth={2.2} /></span>
-        <span className="brand-name">gather<span>.</span></span>
-      </Link>
+    <header className={["sidebar", "plaza-nav", compact ? "nav-compact" : "", hidden ? "nav-hidden" : ""].join(" ")}>
+      <div className="plaza-nav-inner">
+        <Link href="/" className="brand-lockup" aria-label="La Plaza home" onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
+          <span className="brand-wordmark"><strong>la plaza</strong><small>EVERY GATHERING, AN EXPERIENCE.</small></span>
+        </Link>
 
-      <div className="workspace-label">YOUR SPACE</div>
-      <nav className="side-nav" aria-label="Main navigation">
-        <Link href="/" className={"nav-link " + (active === "discover" ? "active" : "")}>
-          <Compass size={18} /><span>Discover</span>
-        </Link>
-        <Link href="/organiser" className={"nav-link " + (active === "organiser" ? "active" : "")}>
-          <LayoutDashboard size={18} /><span>Organise</span>
-        </Link>
-        <Link href="/settings" className={"nav-link settings-link " + (active === "settings" ? "active" : "")}>
-          <Settings2 size={18} /><span>Settings</span>
-        </Link>
-      </nav>
+        <button className="mobile-nav-toggle" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
 
-      <div className="sidebar-bottom">
-        <div className="sidebar-note">
-          <div className="note-icon"><Ticket size={16} /></div>
-          <p>Good things happen when people get together.</p>
-        </div>
-        <div className="profile-row">
-          <div className="avatar">G</div>
-          <div className="profile-copy"><strong>Guest account</strong><span>Exploring Gather</span></div>
-          <span className="profile-dot" />
-        </div>
+        <nav className={["side-nav", mobileOpen ? "mobile-nav-open" : ""].join(" ")} aria-label="Main navigation">
+          <Link href="/" onClick={closeMenu} className={"nav-link " + (active === "discover" ? "active" : "")}>
+            <Compass size={17} /><span>Discover</span>
+          </Link>
+          <Link href="/organiser" onClick={closeMenu} className={"nav-link " + (active === "organiser" ? "active" : "")}>
+            <LayoutDashboard size={17} /><span>Organise</span>
+          </Link>
+          <Link href="/settings" onClick={closeMenu} className={"nav-link " + (active === "settings" ? "active" : "")}>
+            <Settings2 size={17} /><span>Settings</span>
+          </Link>
+        </nav>
+
+        <Link href="/organiser" className="nav-create-button"><CalendarDays size={16} /><span>Create an event</span></Link>
       </div>
-    </aside>
+    </header>
   );
 }
