@@ -69,7 +69,7 @@ export default function OrganiserPage() {
     <AppShell active="organiser">
       <header className="topbar">
         <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-slash">/</span><strong>Organise</strong></div>
-        <span className="topbar-avatar">G</span>
+        <span className="topbar-avatar">LP</span>
       </header>
       <div className="organiser-content">
         <div className="organiser-heading">
