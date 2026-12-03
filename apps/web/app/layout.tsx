@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SavedEventsProvider } from "@/components/saved-events-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Gather — Find your next experience",
-  description: "Discover conferences, campus events, live experiences and communities worth showing up for."
+  title: "La Plaza — Every gathering, an experience.",
+  description: "Discover, create and experience remarkable in-person, virtual and hybrid events."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-theme="canvas">
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider><SavedEventsProvider>{children}</SavedEventsProvider></ThemeProvider>
       </body>
     </html>
   );

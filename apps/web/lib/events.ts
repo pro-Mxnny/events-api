@@ -1,4 +1,4 @@
-import type { EventSummary } from "@/lib/types";
+import type { Booking, EventSummary } from "@/lib/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
 
@@ -21,7 +21,7 @@ export async function createBooking(payload: {
   eventId: string;
   attendeeName: string;
   attendeeEmail: string;
-}): Promise<void> {
+}): Promise<Booking> {
   const response = await fetch(API_BASE + "/bookings", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -30,6 +30,7 @@ export async function createBooking(payload: {
 
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || "Could not complete your booking");
+  return result as Booking;
 }
 
 export async function createEvent(payload: Record<string, unknown>): Promise<EventSummary> {
@@ -40,6 +41,17 @@ export async function createEvent(payload: Record<string, unknown>): Promise<Eve
   });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || "Could not create the event");
+  return result;
+}
+
+export async function updateEvent(id: string, payload: Record<string, unknown>): Promise<EventSummary> {
+  const response = await fetch(API_BASE + "/events/" + encodeURIComponent(id), {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Could not update this event");
   return result;
 }
 

@@ -11,14 +11,14 @@ export default function SettingsPage() {
     <AppShell active="settings">
       <header className="topbar">
         <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-slash">/</span><strong>Settings</strong></div>
-        <span className="topbar-avatar">G</span>
+        <span className="topbar-avatar">LP</span>
       </header>
 
       <div className="settings-content">
         <div className="settings-intro">
           <div className="eyebrow"><Palette size={14} /> YOUR SPACE, YOUR STYLE</div>
           <h1>Settings</h1>
-          <p>Make Gather feel a little more like yours.</p>
+          <p>Make La Plaza feel a little more like yours.</p>
         </div>
 
         <section className="settings-section">

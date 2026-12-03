@@ -4,9 +4,20 @@ const { events, bookings, randomUUID } = require("./data/store");
 
 const app = express();
 
+const allowedOrigins = new Set(
+  (process.env.WEB_ORIGINS || "http://localhost:3000")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+);
+
 app.use(cors({
-  origin: ["http://localhost:3000"],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(null, false);
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  credentials: true
 }));
 app.use(express.json());
 
@@ -173,6 +184,10 @@ app.post("/api/bookings", (req, res) => {
     eventId: event.id,
     attendeeName: body.attendeeName.trim(),
     attendeeEmail: email,
+    amount: event.price,
+    currency: event.currency,
+    status: event.price > 0 ? "PENDING" : "CONFIRMED",
+    paymentStatus: event.price > 0 ? "PENDING" : "NOT_REQUIRED",
     createdAt: new Date().toISOString()
   };
   bookings.push(booking);

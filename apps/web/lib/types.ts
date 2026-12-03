@@ -28,4 +28,8 @@ export interface Booking {
   attendeeName: string;
   attendeeEmail: string;
   createdAt: string;
+  status?: "PENDING" | "CONFIRMED" | "CANCELLED" | "REFUNDED";
+  paymentStatus?: "NOT_REQUIRED" | "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+  amount?: number;
+  currency?: string;
 }

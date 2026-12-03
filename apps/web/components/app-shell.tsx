@@ -5,7 +5,7 @@ export function AppShell({
   active,
   children
 }: {
-  active: "discover" | "organiser" | "settings";
+  active: "discover" | "organiser" | "settings" | "saved";
   children: ReactNode;
 }) {
   return (

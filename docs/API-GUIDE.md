@@ -1,55 +1,94 @@
-# Understanding the Events API
+# Understanding the La Plaza API
 
-This project keeps the frontend and backend separate so you can see how an API connects two applications.
+La Plaza has two applications that communicate over HTTP:
+
+- **Frontend:** Next.js renders the pages visitors interact with.
+- **Backend:** Express receives requests, runs application rules and returns JSON.
+- **Database:** PostgreSQL stores events and bookings permanently when the API is configured with a database connection.
 
 ## The request journey
 
-1. A visitor opens the Next.js website in a browser.
-2. The page sends an HTTP request to the Express API (for example, \`GET http://localhost:4000/api/events\`).
-3. Express receives the request and matches the HTTP method and URL to a route.
-4. Middleware runs first. In this project, \`express.json()\` reads JSON request bodies and CORS allows the local frontend to call the API.
-5. The route reads or changes the in-memory data store.
-6. Express sends a JSON response with an HTTP status code.
-7. The frontend reads the response and renders the result.
+For example, when the discovery page loads events:
+
+1. The browser loads the Next.js page.
+2. The page calls `getEvents()` in `apps/web/lib/events.ts`.
+3. That helper sends `GET http://localhost:4000/api/events`.
+4. Express receives the request and matches it to `GET /api/events`.
+5. The API reads the event records from PostgreSQL (or the in-memory adapter when no database is configured).
+6. Express converts the records into the JSON shape expected by the frontend.
+7. The browser receives the JSON response and React renders the event cards.
+
+The important idea: the frontend does not directly query PostgreSQL. It talks to the API, and the API owns the database connection and business rules.
+
+## Example: creating a booking
+
+The event page sends a request like this:
+
+```http
+POST /api/bookings
+Content-Type: application/json
+```
+
+```json
+{
+  "eventId": "future-builders-forum",
+  "attendeeName": "Mina Bello",
+  "attendeeEmail": "mina@example.com"
+}
+```
+
+The Express route validates the details, checks that the event exists, checks the remaining capacity and prevents duplicate bookings for the same email and event.
+
+A successful free booking returns HTTP `201 Created` and a JSON booking object. If the event has no remaining places, it returns HTTP `400 Bad Request`:
+
+```json
+{ "error": "Event is full" }
+```
+
+Paid bookings are marked as pending until a payment provider is integrated. A pending booking is not the same as a confirmed ticket.
 
 ## Main routes
 
 | Method | Route | Purpose |
 |---|---|---|
-| GET | \`/api/health\` | Check the API |
-| GET | \`/api/events\` | List events; supports \`category\`, \`format\` and \`q\` filters |
-| GET | \`/api/events/:id\` | Read one event |
-| POST | \`/api/events\` | Create an event |
-| PUT | \`/api/events/:id\` | Update an event |
-| DELETE | \`/api/events/:id\` | Delete an event and its bookings |
-| GET | \`/api/events/:id/bookings\` | List bookings for one event only |
-| GET | \`/api/bookings\` | List bookings |
-| GET | \`/api/bookings/:id\` | Read one booking |
-| POST | \`/api/bookings\` | Create a booking |
-| PUT | \`/api/bookings/:id\` | Update attendee details |
-| DELETE | \`/api/bookings/:id\` | Cancel a booking |
+| GET | `/api/health` | Check API and database health |
+| GET | `/api/events` | List events; supports `category`, `format` and `q` filters |
+| GET | `/api/events/:id` | Read one event |
+| POST | `/api/events` | Create an event |
+| PUT | `/api/events/:id` | Update an event |
+| DELETE | `/api/events/:id` | Delete an event and related bookings |
+| GET | `/api/events/:id/bookings` | List bookings for one event only |
+| GET | `/api/bookings` | List bookings |
+| GET | `/api/bookings/:id` | Read one booking |
+| POST | `/api/bookings` | Create a booking |
+| PUT | `/api/bookings/:id` | Update attendee details |
+| DELETE | `/api/bookings/:id` | Cancel a booking |
 
-## Capacity rule
+The shorter assignment routes (for example `GET /events`) remain available as aliases.
 
-Before a booking is created, the API counts existing bookings for the requested event. If that count is equal to or greater than the event capacity, the API responds with:
+## How PostgreSQL fits in
 
-\`\`\`json
-{
-  "error": "Event is full"
-}
-\`\`\`
+The API server checks whether `DATABASE_URL` is configured:
 
-The HTTP status is \`400 Bad Request\`, matching the assignment requirement.
+- If it is set in `apps/api/.env`, `server.js` loads `app.database.js`, which uses Prisma Client to query PostgreSQL.
+- If it is not set, `server.js` loads `app.js`, which uses the in-memory arrays in `apps/api/src/data/store.js`. This keeps the original coursework API usable without a database, but data resets when the server restarts.
 
-## Why the data resets
+The PostgreSQL booking route uses a serializable transaction. Inside that transaction, it checks the event's active reservations and creates the booking only if capacity remains. This matters because two people might try to reserve the final place at almost exactly the same time.
 
-The first release uses arrays in \`apps/api/src/data/store.js\`. They make it easier to learn routes and HTTP requests before adding database complexity. The data is reset when the API process restarts. The next persistence milestone replaces this store with PostgreSQL without changing what the frontend needs to request.
+The database also has a unique constraint on the combination of event ID and attendee email. That is a second layer of protection against duplicate reservations.
 
 ## Useful files to inspect
 
-- \`apps/api/src/server.js\`: starts the HTTP server.
-- \`apps/api/src/app.js\`: middleware and API routes.
-- \`apps/api/src/data/store.js\`: temporary data.
-- \`apps/api/test/app.test.js\`: tests the API behaviour.
-- \`apps/web/lib/events.ts\`: frontend HTTP requests.
-- \`apps/web/app/page.tsx\`: event discovery screen.
+- `apps/api/src/server.js`: selects the API implementation and starts the HTTP server.
+- `apps/api/src/app.js`: in-memory Express routes used by the original coursework tests.
+- `apps/api/src/app.database.js`: PostgreSQL-backed Express routes.
+- `apps/api/src/db/prisma.js`: shared Prisma Client instance.
+- `apps/api/prisma/schema.prisma`: database models and relationships.
+- `apps/api/prisma/migrations/`: versioned SQL changes to the database.
+- `apps/api/prisma/seed.js`: inserts sample events and bookings.
+- `apps/api/test/app.test.js`: in-memory API tests.
+- `apps/api/test/database.test.js`: PostgreSQL integration test (runs when `DATABASE_URL` is set).
+- `apps/web/lib/events.ts`: frontend HTTP requests.
+- `apps/web/app/page.tsx`: event discovery screen.
+
+For PostgreSQL setup commands, see [DATABASE-SETUP.md](DATABASE-SETUP.md).
