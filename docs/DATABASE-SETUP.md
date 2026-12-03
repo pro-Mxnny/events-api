@@ -74,7 +74,9 @@ Prisma Studio opens a browser interface for inspecting records. Stop it with Ctr
 
 The application accesses PostgreSQL through the server-side Express API. Never expose the database connection strings, database password, or Supabase secret/service-role key in frontend code or any `NEXT_PUBLIC_*` variable.
 
-The initial tables currently have Row Level Security (RLS) disabled. Supabase's security advisor warns that this leaves the tables accessible through the Supabase Data API to roles granted table permissions. Do not expose the publishable/anon key to application code that can access these tables until RLS is enabled and suitable policies are in place. We will design policies alongside Supabase Auth and verify that public event discovery and private attendee/organiser data have the correct access boundaries.
+Row Level Security (RLS) is enabled on all six public tables, with least-privilege grants and policies in the versioned migrations. Public visitors can read published events and their ticket types. Authenticated users can read their own application profile and theme preference; organisers can manage their own events and ticket types; attendee booking details and QR tickets are restricted to the attendee and the relevant event organiser/admin.
+
+The RLS policies map Supabase Auth identities through `public."User"."authProviderId"`. The trusted Express API uses its server-side PostgreSQL connection for booking creation and ticket issuance. Direct browser-side booking/ticket mutations are intentionally not granted until the API's verified-auth flow is integrated with Supabase Auth. Never expose database connection strings or a Supabase secret/service-role key in frontend code.
 
 ## Current implementation boundary
 
